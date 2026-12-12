@@ -1,0 +1,1 @@
+{"name":"tally-distribution-demo","private":true,"version":"0.1.0","workspaces":["web-dashboard","mobile-app"],"scripts":{"dev:web":"npm run dev -w web-dashboard","dev:mobile":"npm run dev -w mobile-app","build":"npm run build -w web-dashboard && npm run build -w mobile-app"},"devDependencies":{"typescript":"^5.7.2"}}

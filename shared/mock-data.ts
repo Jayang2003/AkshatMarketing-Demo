@@ -1,0 +1,11 @@
+import type { Dealer, Product, Order, Status } from './types';
+const areas = ['Maninagar','Naroda','Vastrapur','Satellite','Navrangpura','Bopal','Gota','Prahlad Nagar'];
+const names = ['Shreeji','Krishna','Patel','Radhe','Shivam','Ambica','Mahavir','Ganesh','Arihant','Hari Om'];
+const suffixes = ['Traders','Enterprise','Distributors','Mart'];
+export const dealers: Dealer[] = Array.from({length:40},(_,i)=>({id:`DL-${String(i+1).padStart(3,'0')}`,name:`${names[i%10]} ${suffixes[Math.floor(i/10)]}`,area:areas[i%8],phone:`+91 98${String(12000000+i*731).slice(-8)}`,outstanding:12000+(i*7919)%180000}));
+const productNames = ['Premium Rice 5 kg','Sunflower Oil 1 L','Whole Wheat Atta 10 kg','Toor Dal 1 kg','Basmati Rice 1 kg','Sugar 1 kg','Tea 500 g','Salt 1 kg','Groundnut Oil 1 L','Chana Dal 1 kg'];
+export const products: Product[] = Array.from({length:120},(_,i)=>{const price=85+(i*37)%1100; return {id:`PR-${i+1}`,name:`${productNames[i%10]} ${i>=10?`· Pack ${Math.floor(i/10)+1}`:''}`,sku:`SKU-${String(i+1).padStart(4,'0')}`,barcode:`8901234${String(i+1).padStart(6,'0')}`,price,min:Math.round(price*.9),max:Math.round(price*1.1),stock:12+(i*13)%240}});
+export const executives = ['Aarav Patel','Priya Shah','Rahul Mehta','Neha Desai','Vivek Joshi','Riya Trivedi','Kunal Shah','Meera Patel'];
+const statuses: Status[] = ['Pending','Approved','Picking','Invoiced','Dispatched','Delivered','On Hold'];
+export const orders: Order[] = Array.from({length:60},(_,i)=>({id:`SO-${String(1048-i).padStart(4,'0')}`,dealer:dealers[i%40].name,executive:executives[i%8],date:`${String(12-i%12).padStart(2,'0')} Dec 2026`,amount:4800+(i*3317)%78000,status:statuses[i%7]}));
+export const currency = (n:number) => `Rs. ${n.toLocaleString('en-IN')}`;

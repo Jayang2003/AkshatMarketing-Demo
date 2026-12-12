@@ -24,6 +24,20 @@ Module pages with a preparation message are intentionally awaiting their planned
 
 ## Stage 2 progress
 
-The web dashboard now has a status funnel and executive ranking, master-data lists, searchable and filterable sales orders, order details, a verification queue, invoice previews, and editable price rules. Order statuses, created invoices, hold reasons and price rules persist in browser local storage. The verification checks, Tally connection, WhatsApp status and invoice items are illustrative; they do not contact external services or calculate real credit, stock, tax or pricing. Print unlocking and price enforcement depend on later workflow stages.
+The web dashboard now has a status funnel and executive ranking, master-data lists, searchable and filterable sales orders, order details, a verification queue, invoice previews, and editable price rules. Order statuses, created invoices, hold reasons and price rules persist in browser local storage. The verification checks, Tally connection, WhatsApp status and invoice items are illustrative; they do not contact external services or calculate real credit, stock, tax or pricing. The web warehouse scan can now unlock invoice printing. Mobile price limits are enforced against sample product data; web rule synchronization remains a later-stage task.
 
 Some Stage 2 scope remains: complete master editing, order creation, full table controls and richer order and invoice data. Stage 1 also still needs the specified Tailwind theme, fake API/loading states and complete shared data model. The next planned stage is the mobile Sales Executive flow after these gaps are addressed.
+
+
+## Stage 3 progress
+
+The mobile Sales Executive demo includes a local sign-in, dealer accounts and sample ledger, product catalogue, cart, price-limit validation, order submission and tracking, targets, daily reports, voice recording preview, route planning and check-in, demo chat, notifications and profile. Enter any non-empty demo ID and password to sign in. Orders, cart, routes, visit notes and report notes persist in the mobile browser's local storage. Audio recordings are previewed locally and are not retained after submission. Chat is session-only.
+
+The mobile app uses sample product price limits. Its orders and rules do not yet synchronize with the web dashboard, and Tally/WhatsApp are simulated. The route map is an illustration rather than a real map. The other mobile roles remain planned for later stages.
+
+
+## Stage 4 progress
+
+The web demo now includes inventory and picking lists, a barcode scan simulator with mismatch and rescan, print unlocking, purchase bill upload with editable simulated extraction, sample accounts, Tally sync history and retry, and demo users and permissions. Scan state, purchase metadata and settings persist in the web browser. The invoice screen reflects the scan and unlock state.
+
+Uploaded purchase files are used only for the current preview and are not retained. Extraction, posting, Tally connection, sync retries, account balances and the permission matrix are illustrative; the permission matrix does not change actual navigation access. The demo uses one sample lot per invoice and does not perform real warehouse, accounting or integration operations. Some advanced operations and settings remain read-only sample views.
