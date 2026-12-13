@@ -1,0 +1,4 @@
+﻿import {create} from 'zustand';import {persist} from 'zustand/middleware';
+interface Proof {name:string;data:string;receivedBy?:string;deliveredAt?:string}
+interface FulfillmentState {arrivals:string[];counts:Record<string,Record<string,number>>;notes:Record<string,string>;proofs:Record<string,Proof>;arrive:(id:string)=>void;scan:(id:string,productId:string)=>void;note:(id:string,text:string)=>void;proof:(id:string,value:Proof)=>void}
+export const useFulfillment=create<FulfillmentState>()(persist(set=>({arrivals:['INV-DEL-006'],counts:{},notes:{'INV-DEL-019':'Traffic delay on the Naroda route (demo).'},proofs:{},arrive:id=>set(s=>({arrivals:[...new Set([...s.arrivals,id])]})),scan:(id,productId)=>set(s=>({counts:{...s.counts,[id]:{...(s.counts[id]||{}),[productId]:(s.counts[id]?.[productId]||0)+1}}})),note:(id,text)=>set(s=>({notes:{...s.notes,[id]:text}})),proof:(id,value)=>set(s=>({proofs:{...s.proofs,[id]:value}}))}),{name:'akshat-fulfillment-v1'}));
